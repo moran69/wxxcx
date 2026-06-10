@@ -44,6 +44,7 @@ create index if not exists idx_recipes_room_created_at on recipes(room_id, creat
 create table if not exists notification_subscribers (
   member_token text primary key,
   enabled boolean not null default true,
+  quota_remaining integer not null default 0,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );

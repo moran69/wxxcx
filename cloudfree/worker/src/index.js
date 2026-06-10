@@ -1317,9 +1317,14 @@ async function ensureNotificationTable(client) {
     CREATE TABLE IF NOT EXISTS notification_subscribers (
       member_token text primary key,
       enabled boolean not null default true,
+      quota_remaining integer not null default 0,
       created_at timestamptz not null default now(),
       updated_at timestamptz not null default now()
     )
+  `)
+  await client.query(`
+    ALTER TABLE notification_subscribers
+    ADD COLUMN IF NOT EXISTS quota_remaining integer not null default 0
   `)
 }
 
@@ -1381,7 +1386,7 @@ async function notifySubscribers(client, env, draw) {
   await ensureNotificationTable(client)
 
   const subscribers = await client.query(
-    `SELECT member_token FROM notification_subscribers WHERE enabled=true`
+    `SELECT member_token FROM notification_subscribers WHERE enabled=true AND quota_remaining > 0`
   )
   if (!subscribers.rows.length) return
 
@@ -1396,18 +1401,29 @@ async function notifySubscribers(client, env, draw) {
     thing7: { value: `${cleanText(draw.mealType).slice(0, 16)} 已确认` }
   }
 
-  await Promise.allSettled(subscribers.rows.map((row) => fetch(notifyUrl, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({
-      touser: row.member_token,
-      template_id: env.NOTIFY_TEMPLATE_ID,
-      page: 'pages/history/history',
-      miniprogram_state: env.WECHAT_MINIPROGRAM_STATE || 'developer',
-      lang: 'zh_CN',
-      data: messageData
+  await Promise.allSettled(subscribers.rows.map(async (row) => {
+    const resp = await fetch(notifyUrl, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        touser: row.member_token,
+        template_id: env.NOTIFY_TEMPLATE_ID,
+        page: 'pages/history/history',
+        miniprogram_state: env.WECHAT_MINIPROGRAM_STATE || 'developer',
+        lang: 'zh_CN',
+        data: messageData
+      })
     })
-  })))
+    const result = await resp.json().catch(() => ({}))
+    if (result.errcode === 0) {
+      await client.query(
+        `UPDATE notification_subscribers
+         SET quota_remaining=greatest(quota_remaining - 1, 0), updated_at=now()
+         WHERE member_token=$1`,
+        [row.member_token]
+      )
+    }
+  }))
 }
 
 async function notifyWeCom(client, env, draw) {
@@ -1547,15 +1563,28 @@ export default {
 
       if (path === '/v1/notify/subscribe' && request.method === 'POST') {
         if (!userId) return json({ ok: false, error: '未登录' }, 401, origin)
+        const body = await request.json().catch(() => ({}))
+        const count = Math.max(1, Math.min(3, Number(body.count || 1)))
         await ensureUser(client, userId, displayName)
         await ensureNotificationTable(client)
-        await client.query(
-          `INSERT INTO notification_subscribers (member_token, enabled)
-           VALUES ($1, true)
-           ON CONFLICT (member_token) DO UPDATE SET enabled=true, updated_at=now()`,
-          [userId]
+        const result = await client.query(
+          `INSERT INTO notification_subscribers (member_token, enabled, quota_remaining)
+           VALUES ($1, true, $2)
+           ON CONFLICT (member_token) DO UPDATE
+           SET enabled=true,
+               quota_remaining=notification_subscribers.quota_remaining + excluded.quota_remaining,
+               updated_at=now()
+           RETURNING quota_remaining`,
+          [userId, count]
         )
-        return json({ ok: true, data: { subscribed: true } }, 200, origin)
+        return json({
+          ok: true,
+          data: {
+            subscribed: true,
+            added: count,
+            remain: result.rows[0]?.quota_remaining || count
+          }
+        }, 200, origin)
       }
 
       if (path === '/v1/notify/test' && request.method === 'POST') {

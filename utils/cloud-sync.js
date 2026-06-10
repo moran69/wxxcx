@@ -103,8 +103,8 @@ function getNotifyConfig() {
   return request('/v1/notify/config')
 }
 
-function saveNotifySubscriber() {
-  return request('/v1/notify/subscribe', { method: 'POST' })
+function saveNotifySubscriber(count = 1) {
+  return request('/v1/notify/subscribe', { method: 'POST', data: { count } })
 }
 
 module.exports = {

@@ -31,7 +31,6 @@
 
   <view class="action-row" wx:if="{{currentRecipe.name && !isRolling}}">
     <button class="draw-btn draw-btn-sm" bindtap="drawRecipe" loading="{{isRolling}}">再点一个</button>
-    <button class="confirm-btn" wx:if="{{hasPendingRecipe}}" bindtap="confirmRecipe">就吃这个</button>
     <view class="confirmed-tip" wx:elif="{{confirmedRecipeId === currentRecipe.id}}">
       <text>已记录</text>
       <text class="undo-link" wx:if="{{lastDrawId}}" bindtap="undoConfirm">撤回</text>
@@ -50,5 +49,13 @@
       <text class="step-index">{{index + 1}}</text>
       <text class="step-text">{{item}}</text>
     </view>
+  </view>
+
+  <view class="confirm-dock" wx:if="{{currentRecipe.name && !isRolling && hasPendingRecipe}}">
+    <view class="dock-info">
+      <text class="dock-label">本次点菜</text>
+      <text class="dock-name">{{currentRecipe.name}}</text>
+    </view>
+    <button class="dock-btn" bindtap="confirmRecipe">告诉厨房</button>
   </view>
 </view>

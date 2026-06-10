@@ -1,7 +1,19 @@
 page {
+  --bg: #fff3df;
+  --card: #fffaf0;
+  --text: #2f2418;
+  --text-sub: #8a6040;
+  --accent: #d9772f;
+  --accent-deep: #c84d34;
+  --green: #315d38;
+  --line: #ecd9bb;
+  --radius: 24rpx;
+  --shadow: 0 14rpx 38rpx rgba(138, 96, 64, 0.14);
+  --safe-bottom: env(safe-area-inset-bottom);
+
   min-height: 100vh;
-  background: #fff3df;
-  color: #2f2418;
+  background: var(--bg);
+  color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 

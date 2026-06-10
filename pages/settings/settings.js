@@ -6,9 +6,9 @@ const {
   loginWithWeChat,
   updateProfile,
   getNotifyConfig,
-  saveNotifySubscriber,
   request: syncRequest
 } = require('../../utils/cloud-sync')
+const { requestMenuNotifyQuota } = require('../../utils/subscribe')
 
 Page({
   data: {
@@ -96,9 +96,7 @@ Page({
   },
 
   async subscribeMenuNotify() {
-    const templateId = this.data.notifyTemplateId
-
-    if (!templateId) {
+    if (!this.data.notifyTemplateId) {
       wx.showModal({
         title: '还没配置模板',
         content: '订阅消息模板还没有加载成功，请稍后重进设置页再试。',
@@ -107,25 +105,16 @@ Page({
       return
     }
 
-    wx.requestSubscribeMessage({
-      tmplIds: [templateId],
-      success: async (res) => {
-        if (res[templateId] !== 'accept') {
-          wx.showToast({ title: '未授权通知', icon: 'none' })
-          return
-        }
-
-        try {
-          await loginWithWeChat()
-          await saveNotifySubscriber()
-          wx.showToast({ title: '已订阅通知', icon: 'success' })
-        } catch (err) {
-          wx.showToast({ title: err.message || '保存订阅失败', icon: 'none' })
-        }
-      },
-      fail: (err) => {
-        wx.showToast({ title: err.errMsg || '订阅失败', icon: 'none' })
+    try {
+      await loginWithWeChat()
+      const result = await requestMenuNotifyQuota()
+      if (!result.accepted) {
+        wx.showToast({ title: '未授权通知', icon: 'none' })
+        return
       }
-    })
+      wx.showToast({ title: `已增加${result.accepted}次通知`, icon: 'success' })
+    } catch (err) {
+      wx.showToast({ title: err.message || '订阅失败', icon: 'none' })
+    }
   }
 })
