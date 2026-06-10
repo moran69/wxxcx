@@ -31,7 +31,7 @@
 
   <view class="action-row" wx:if="{{currentRecipe.name && !isRolling}}">
     <button class="draw-btn draw-btn-sm" bindtap="drawRecipe" loading="{{isRolling}}">再点一个</button>
-    <view class="confirmed-tip" wx:elif="{{confirmedRecipeId === currentRecipe.id}}">
+    <view class="confirmed-tip" wx:if="{{confirmedRecipeId === currentRecipe.id}}">
       <text>已记录</text>
       <text class="undo-link" wx:if="{{lastDrawId}}" bindtap="undoConfirm">撤回</text>
     </view>
