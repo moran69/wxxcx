@@ -1,0 +1,80 @@
+.mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup {
+  width: 600rpx;
+  background: #fffdf7;
+  border-radius: 36rpx;
+  overflow: hidden;
+  box-shadow: 0 32rpx 80rpx rgba(47, 36, 24, 0.2);
+}
+
+.popup-head {
+  padding: 40rpx 36rpx 0;
+}
+
+.popup-title {
+  color: #24170d;
+  font-size: 34rpx;
+  font-weight: 900;
+}
+
+.popup-body {
+  padding: 24rpx 36rpx 32rpx;
+}
+
+.popup-text {
+  color: rgba(47, 36, 24, 0.72);
+  font-size: 28rpx;
+  line-height: 1.7;
+}
+
+.popup-link {
+  color: #3a6140;
+  font-size: 28rpx;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.popup-actions {
+  display: flex;
+  border-top: 1rpx solid rgba(47, 36, 24, 0.06);
+}
+
+.btn-disagree,
+.btn-agree {
+  flex: 1;
+  min-height: 100rpx;
+  border-radius: 0;
+  border: 0;
+  font-size: 30rpx;
+  font-weight: 800;
+  line-height: 100rpx;
+  margin: 0;
+}
+
+.btn-disagree::after,
+.btn-agree::after {
+  border: 0;
+}
+
+.btn-disagree {
+  color: rgba(47, 36, 24, 0.5);
+  background: transparent;
+}
+
+.btn-agree {
+  color: #2f6b35;
+  background: transparent;
+  border-left: 1rpx solid rgba(47, 36, 24, 0.06);
+}

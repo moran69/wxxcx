@@ -1,0 +1,32 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/history/history",
+    "pages/manage/manage",
+    "pages/settings/settings"
+  ],
+  "tabBar": {
+    "color": "#8a6040",
+    "selectedColor": "#2f2418",
+    "backgroundColor": "#fff3df",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "点菜" },
+      { "pagePath": "pages/history/history", "text": "记录" },
+      { "pagePath": "pages/manage/manage", "text": "食谱库" },
+      { "pagePath": "pages/settings/settings", "text": "同步" }
+    ]
+  },
+  "window": {
+    "navigationBarTitleText": "王总的后厨",
+    "navigationBarBackgroundColor": "#fff3df",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#fff3df"
+  },
+  "__usePrivacyCheck__": true,
+  "usingComponents": {
+    "privacy-popup": "/components/privacy-popup/privacy-popup"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,22 @@
+.DS_Store
+node_modules/
+
+# Local WeChat developer config
+project.private.config.json
+
+# Environment and local secrets
+.env
+.env.*
+*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build/cache output
+dist/
+build/
+.wrangler/

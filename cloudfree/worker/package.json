@@ -1,0 +1,17 @@
+{
+  "name": "menu-sync-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
+    "pg": "^8.20.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.96.0"
+  }
+}

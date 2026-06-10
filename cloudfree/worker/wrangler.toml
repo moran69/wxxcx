@@ -1,0 +1,12 @@
+name = "menu-sync-worker"
+main = "src/index.js"
+compatibility_date = "2026-05-13"
+compatibility_flags = ["nodejs_compat"]
+account_id = "cf1bf491891e7e00ba6a7ab1615111be"
+
+[vars]
+ALLOWED_ORIGIN = "*"
+
+[[hyperdrive]]
+binding = "NILE_DB"
+id = "3485fb1718bb49daaaa9f78fd03bbea8"

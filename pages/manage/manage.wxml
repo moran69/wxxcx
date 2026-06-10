@@ -1,0 +1,65 @@
+<view class="page">
+  <view class="manage-hero">
+    <text class="eyebrow">RECIPE LIBRARY</text>
+    <text class="title">管理我的食谱</text>
+    <text class="hero-copy">添加常吃的菜，所有用户都会同步使用这一份菜单。</text>
+  </view>
+
+  <view class="panel form-panel">
+    <view class="panel-head">
+      <text class="panel-title">加入常用食谱</text>
+      <text class="panel-subtitle" wx:if="{{syncing}}">云端同步中</text>
+      <text class="panel-subtitle" wx:else>云端已保存 {{recipes.length}} 个</text>
+    </view>
+
+    <view class="form">
+      <view class="field-group">
+        <text class="field-label">食谱名称</text>
+        <input class="input" placeholder="如番茄鸡蛋面" value="{{form.name}}" bindinput="onNameInput" />
+      </view>
+      <view class="field-group">
+        <text class="field-label">餐别</text>
+        <picker mode="selector" range="{{mealTypes}}" value="{{formMealTypeIndex}}" bindchange="onFormMealTypeChange">
+          <view class="input picker-input">{{form.mealType}}</view>
+        </picker>
+      </view>
+      <view class="field-group">
+        <text class="field-label">备注 <text class="field-optional">可不填</text></text>
+        <input class="input" placeholder="如10分钟快手菜" value="{{form.note}}" bindinput="onNoteInput" />
+      </view>
+      <view class="field-group">
+        <text class="field-label">精简做法 <text class="field-optional">可不填，自动生成</text></text>
+        <textarea class="textarea" placeholder="一行一步" value="{{form.stepsText}}" bindinput="onStepsInput" />
+      </view>
+      <view class="field-group">
+        <text class="field-label">详细做法 <text class="field-optional">可不填，自动生成</text></text>
+        <textarea class="textarea detail-textarea" placeholder="一行一步" value="{{form.detailStepsText}}" bindinput="onDetailStepsInput" />
+      </view>
+      <button class="add-btn" bindtap="addRecipe">添加食谱</button>
+    </view>
+  </view>
+
+  <view class="panel list-panel">
+    <view class="panel-head">
+      <text class="panel-title">常用食谱</text>
+      <button class="text-btn" bindtap="resetRecipes">恢复默认</button>
+    </view>
+
+    <view class="empty" wx:if="{{!recipes.length}}">
+      <text>还没有食谱，先添加几个常吃的。</text>
+    </view>
+
+    <view class="recipe-list" wx:else>
+      <view class="recipe-item" wx:for="{{recipes}}" wx:key="id">
+        <view class="recipe-main">
+          <view class="recipe-title-row">
+            <text class="recipe-name">{{item.name}}</text>
+            <text class="meal-pill">{{item.mealType}}</text>
+          </view>
+          <text class="recipe-meta" wx:if="{{item.note}}">{{item.note}}</text>
+        </view>
+        <button class="delete-btn" data-id="{{item.id}}" bindtap="deleteRecipe">删除</button>
+      </view>
+    </view>
+  </view>
+</view>

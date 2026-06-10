@@ -1,0 +1,49 @@
+<view class="page">
+  <view class="hero">
+    <view>
+      <text class="eyebrow">MEAL LOG</text>
+      <text class="title">吃了什么</text>
+      <text class="hero-copy">{{totalCount ? '共 ' + totalCount + ' 条记录' : '还没有任何记录'}}</text>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{!totalCount}}">
+    <text class="empty-icon">🍽️</text>
+    <text class="empty-text">去首页点一个，确认后会出现在这里</text>
+  </view>
+
+  <view class="group" wx:for="{{groups}}" wx:key="date">
+    <view class="group-header">
+      <text class="group-date">{{item.label}}</text>
+      <view class="group-line"></view>
+      <text class="today-badge" wx:if="{{item.label === '今天'}}">TODAY</text>
+    </view>
+    <view class="group-list">
+      <view class="record-card" wx:for="{{item.items}}" wx:key="id" wx:for-item="record">
+        <view class="avatar-wrap">
+          <image class="avatar-img" wx:if="{{record.avatarUrl}}" src="{{record.avatarUrl}}" mode="aspectFill" />
+          <view class="avatar-fallback" wx:else style="background: {{record.avatarColor || '#3a6140'}}">
+            {{record.displayName[0] || '?'}}
+          </view>
+        </view>
+        <view class="record-body">
+          <view class="record-top">
+            <text class="record-name">{{record.displayName || '用户'}}</text>
+            <text class="record-dish">{{record.name}}</text>
+          </view>
+          <view class="record-bottom">
+            <text class="meal-tag meal-{{record.mealType}}">{{record.mealType === 'lunch' ? '☀️ 午餐' : '🌙 晚餐'}}</text>
+            <text class="record-time">{{record.time}}</text>
+          </view>
+        </view>
+        <view class="delete-btn" wx:if="{{record.isMine}}" catchtap="deleteDraw" data-id="{{record.id}}" data-name="{{record.name}}">
+          <text class="delete-icon">×</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer" wx:if="{{totalCount}}">
+    <text>云端同步 · 数据不会自动清理</text>
+  </view>
+</view>

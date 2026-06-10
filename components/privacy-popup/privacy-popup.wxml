@@ -1,0 +1,16 @@
+<view class="mask" wx:if="{{show}}" bindtap="disagree">
+  <view class="popup" catchtap="">
+    <view class="popup-head">
+      <text class="popup-title">用户隐私保护提示</text>
+    </view>
+    <view class="popup-body">
+      <text class="popup-text">在你使用「王总的后厨」之前，请仔细阅读</text>
+      <text class="popup-link" bindtap="openPrivacy">《用户隐私保护指引》</text>
+      <text class="popup-text">。如你同意，我们将收集你的昵称和头像用于点菜记录展示。</text>
+    </view>
+    <view class="popup-actions">
+      <button class="btn-disagree" bindtap="disagree">不同意</button>
+      <button class="btn-agree" open-type="agreePrivacyAuthorization" bindagreeprivacyauthorization="agree">同意</button>
+    </view>
+  </view>
+</view>
