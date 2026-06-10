@@ -17,7 +17,8 @@ Page({
     displayName: '',
     avatarUrl: '',
     notifyTemplateId: '',
-    notifyEnabled: false
+    notifyEnabled: false,
+    notifyRemain: 0
   },
 
   onShow() {
@@ -35,12 +36,14 @@ Page({
       const config = await getNotifyConfig()
       this.setData({
         notifyTemplateId: config.templateId || '',
-        notifyEnabled: Boolean(config.enabled && config.templateId)
+        notifyEnabled: Boolean(config.enabled && config.templateId),
+        notifyRemain: Number(config.remain || 0)
       })
     } catch (err) {
       this.setData({
         notifyTemplateId: '',
-        notifyEnabled: false
+        notifyEnabled: false,
+        notifyRemain: 0
       })
     }
   },
@@ -112,6 +115,7 @@ Page({
         wx.showToast({ title: '未授权通知', icon: 'none' })
         return
       }
+      this.setData({ notifyRemain: Number(result.remain || this.data.notifyRemain + result.accepted) })
       wx.showToast({ title: `已增加${result.accepted}次通知`, icon: 'success' })
     } catch (err) {
       wx.showToast({ title: err.message || '订阅失败', icon: 'none' })

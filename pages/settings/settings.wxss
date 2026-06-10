@@ -307,6 +307,30 @@
   line-height: 1.55;
 }
 
+.notify-quota {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+  padding: 20rpx 22rpx;
+  border-radius: 20rpx;
+  background: rgba(230, 243, 218, 0.72);
+}
+
+.quota-label {
+  color: #315d38;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.quota-value {
+  min-width: 64rpx;
+  color: #315d38;
+  font-size: 38rpx;
+  font-weight: 900;
+  text-align: right;
+}
+
 .notify-btn {
   margin-top: 24rpx;
 }

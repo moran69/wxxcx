@@ -60,8 +60,12 @@
 
     <view class="notify-card">
       <text class="notify-title">有人确认点菜后通知我</text>
+      <view class="notify-quota">
+        <text class="quota-label">剩余通知次数</text>
+        <text class="quota-value">{{notifyRemain}}</text>
+      </view>
       <text class="notify-copy">微信一次授权只能发送一条通知。可以多点几次积累次数；勾选“总是保持以上选择”后，后续授权通常不会再弹窗。</text>
-      <button class="btn-primary notify-btn" bindtap="subscribeMenuNotify">订阅点菜通知</button>
+      <button class="btn-primary notify-btn" bindtap="subscribeMenuNotify">增加 1 次点菜通知</button>
     </view>
   </view>
 

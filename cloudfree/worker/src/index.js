@@ -1552,11 +1552,21 @@ export default {
       }
 
       if (path === '/v1/notify/config' && request.method === 'GET') {
+        let remain = 0
+        if (userId) {
+          await ensureNotificationTable(client)
+          const quota = await client.query(
+            `SELECT quota_remaining FROM notification_subscribers WHERE member_token=$1 LIMIT 1`,
+            [userId]
+          )
+          remain = Number(quota.rows[0]?.quota_remaining || 0)
+        }
         return json({
           ok: true,
           data: {
             templateId: env.NOTIFY_TEMPLATE_ID || '',
-            enabled: Boolean(env.NOTIFY_TEMPLATE_ID)
+            enabled: Boolean(env.NOTIFY_TEMPLATE_ID),
+            remain
           }
         }, 200, origin)
       }
